@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#2d5a1b">
+    <meta name="description" content="BahceSavas - Profesyonel Match-3 Bulmaca ve Bahce Renovasyon Oyunu">
+    <title>BahceSavas - Bahce Macerasi</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="splash-icon">🏡</div>
+                <h1 class="splash-title">BahceSavas</h1>
+                <p class="splash-subtitle">Bahce Macerasi</p>
+            </div>
+            <div class="splash-loading">
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loading-fill"></div>
+                </div>
+                <p class="loading-text">Yukleniyor...</p>
+            </div>
+            <div class="splash-character">
+                <div class="character-austin">
+                    <div class="austin-body"></div>
+                    <div class="austin-speech">Bahcemizi birlikte canlandiralim!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Register Screen -->
+    <div id="auth-screen" class="screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">🏡</div>
+                <h2>BahceSavas</h2>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Giris Yap</button>
+                <button class="auth-tab" data-tab="register">Kayit Ol</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label>Kullanici Adi</label>
+                    <input type="text" id="login-username" placeholder="Kullanici adinizi girin" required>
+                </div>
+                <div class="form-group">
+                    <label>Sifre</label>
+                    <input type="password" id="login-password" placeholder="Sifrenizi girin" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Giris Yap</button>
+                <button type="button" class="btn btn-secondary btn-full" id="guest-login">Misafir Olarak Oyna</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label>Kullanici Adi</label>
+                    <input type="text" id="reg-username" placeholder="Kullanici adi secin" required>
+                </div>
+                <div class="form-group">
+                    <label>E-posta</label>
+                    <input type="email" id="reg-email" placeholder="E-posta adresiniz" required>
+                </div>
+                <div class="form-group">
+                    <label>Sifre</label>
+                    <input type="password" id="reg-password" placeholder="Sifre olusturun" required>
+                </div>
+                <div class="form-group">
+                    <label>Sifre Tekrar</label>
+                    <input type="password" id="reg-password2" placeholder="Sifreyi tekrar girin" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Kayit Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-header">
+            <div class="user-info">
+                <div class="user-avatar" id="menu-avatar">👤</div>
+                <div class="user-details">
+                    <span class="user-name" id="menu-username">Oyuncu</span>
+                    <span class="user-level" id="menu-user-level">Seviye 1</span>
+                </div>
+            </div>
+            <div class="menu-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">💰</span>
+                    <span class="stat-value" id="menu-coins">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="menu-stars">0</span>
+                </div>
+                <div class="stat-item hearts-stat" id="hearts-display">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-value" id="menu-lives">5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Banner Top -->
+        <div class="ad-banner" id="ad-banner-top">
+            <div class="ad-content">
+                <span class="ad-label">REKLAM</span>
+                <p>Premium'a gec, reklamsiz oyna!</p>
+                <button class="btn btn-sm btn-gold" onclick="App.showShop('premium')">Premium Ol</button>
+            </div>
+        </div>
+
+        <div class="menu-content">
+            <div class="menu-garden-preview" id="garden-preview">
+                <div class="garden-scene">
+                    <div class="garden-ground"></div>
+                    <div class="garden-items" id="garden-items-preview"></div>
+                </div>
+                <div class="garden-overlay">
+                    <button class="btn btn-large btn-green" onclick="App.showScreen('garden-screen')">
+                        🏡 Bahceni Gor
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn btn-large btn-primary menu-play-btn" onclick="App.showScreen('level-select')">
+                    <span class="btn-icon">▶️</span>
+                    <span>OYNA</span>
+                </button>
+                <div class="menu-secondary-btns">
+                    <button class="btn btn-medium btn-blue" onclick="App.showScreen('garden-screen')">
+                        <span>🌿 Bahce</span>
+                    </button>
+                    <button class="btn btn-medium btn-purple" onclick="App.showShop()">
+                        <span>🛒 Magaza</span>
+                    </button>
+                    <button class="btn btn-medium btn-orange" onclick="App.showLeaderboard()">
+                        <span>🏆 Siralama</span>
+                    </button>
+                    <button class="btn btn-medium btn-teal" onclick="App.showSettings()">
+                        <span>⚙️ Ayarlar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Austin Character -->
+            <div class="menu-austin">
+                <div class="austin-avatar">🧑‍🌾</div>
+                <div class="austin-bubble" id="austin-menu-bubble">
+                    Merhaba! Bahcemizi guzellestirelim!
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Banner Bottom -->
+        <div class="ad-banner ad-banner-bottom" id="ad-banner-bottom">
+            <div class="ad-content">
+                <span class="ad-label">REKLAM</span>
+                <p>Ozel teklif: 500 altin + 10 can sadece $4.99!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div id="level-select" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="App.showScreen('main-menu')">◀</button>
+            <h2>Seviye Sec</h2>
+            <div class="header-stats">
+                <span>⭐ <span id="ls-stars">0</span></span>
+                <span>❤️ <span id="ls-lives">5</span></span>
+            </div>
+        </div>
+        <div class="difficulty-tabs">
+            <button class="diff-tab active" data-diff="easy" onclick="App.filterLevels('easy')">🟢 Kolay</button>
+            <button class="diff-tab" data-diff="medium" onclick="App.filterLevels('medium')">🟡 Orta</button>
+            <button class="diff-tab" data-diff="hard" onclick="App.filterLevels('hard')">🔴 Zor</button>
+            <button class="diff-tab" data-diff="all" onclick="App.filterLevels('all')">Tumu</button>
+        </div>
+        <div class="level-map" id="level-map">
+            <!-- Levels dynamically generated -->
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <button class="btn-back" onclick="GameEngine.pauseGame()">⏸️</button>
+            <div class="game-info">
+                <div class="game-level-info">
+                    <span id="game-level-num">Seviye 1</span>
+                    <span class="game-difficulty" id="game-difficulty">Kolay</span>
+                </div>
+            </div>
+            <div class="game-stats">
+                <div class="game-stat">
+                    <span class="stat-label">Hamle</span>
+                    <span class="stat-num" id="game-moves">30</span>
+                </div>
+                <div class="game-stat">
+                    <span class="stat-label">Skor</span>
+                    <span class="stat-num" id="game-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Objectives -->
+        <div class="game-objectives" id="game-objectives">
+            <!-- Dynamically generated -->
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board-container">
+            <canvas id="game-canvas"></canvas>
+        </div>
+
+        <!-- Boosters -->
+        <div class="game-boosters">
+            <button class="booster-btn" id="booster-hammer" onclick="GameEngine.useBooster('hammer')">
+                <span class="booster-icon">🔨</span>
+                <span class="booster-count" id="hammer-count">3</span>
+            </button>
+            <button class="booster-btn" id="booster-swap" onclick="GameEngine.useBooster('swap')">
+                <span class="booster-icon">🔄</span>
+                <span class="booster-count" id="swap-count">3</span>
+            </button>
+            <button class="booster-btn" id="booster-color" onclick="GameEngine.useBooster('color')">
+                <span class="booster-icon">🎨</span>
+                <span class="booster-count" id="color-count">3</span>
+            </button>
+            <button class="booster-btn" id="booster-shuffle" onclick="GameEngine.useBooster('shuffle')">
+                <span class="booster-icon">🔀</span>
+                <span class="booster-count" id="shuffle-count">1</span>
+            </button>
+        </div>
+
+        <!-- Ad during game -->
+        <div class="game-ad-strip" id="game-ad">
+            <span class="ad-label">REKLAM</span>
+        </div>
+    </div>
+
+    <!-- Garden Screen -->
+    <div id="garden-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="App.showScreen('main-menu')">◀</button>
+            <h2>Bahcem</h2>
+            <div class="header-stats">
+                <span>⭐ <span id="garden-stars">0</span></span>
+            </div>
+        </div>
+        <div class="garden-view" id="garden-view">
+            <div class="garden-scene-full" id="garden-scene">
+                <!-- Garden items rendered here -->
+            </div>
+        </div>
+        <div class="garden-tasks" id="garden-tasks">
+            <!-- Task options rendered here -->
+        </div>
+        <div class="garden-austin">
+            <div class="austin-avatar">🧑‍🌾</div>
+            <div class="austin-bubble" id="austin-garden-bubble">
+                Yildizlarini kullanarak bahceni guzellestir!
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Screen -->
+    <div id="shop-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="App.showScreen('main-menu')">◀</button>
+            <h2>Magaza</h2>
+            <div class="header-stats">
+                <span>💰 <span id="shop-coins">0</span></span>
+            </div>
+        </div>
+        <div class="shop-tabs">
+            <button class="shop-tab active" data-shop="lives" onclick="App.showShopTab('lives')">❤️ Canlar</button>
+            <button class="shop-tab" data-shop="boosters" onclick="App.showShopTab('boosters')">💣 Guclendirici</button>
+            <button class="shop-tab" data-shop="coins" onclick="App.showShopTab('coins')">💰 Altin</button>
+            <button class="shop-tab" data-shop="premium" onclick="App.showShopTab('premium')">👑 Premium</button>
+        </div>
+        <div class="shop-content" id="shop-content">
+            <!-- Shop items dynamically generated -->
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="App.showScreen('main-menu')">◀</button>
+            <h2>Siralama Tablosu</h2>
+        </div>
+        <div class="leaderboard-tabs">
+            <button class="lb-tab active" onclick="App.showLBTab('weekly')">Haftalik</button>
+            <button class="lb-tab" onclick="App.showLBTab('alltime')">Tum Zamanlar</button>
+        </div>
+        <div class="leaderboard-list" id="leaderboard-list">
+            <!-- Leaderboard entries dynamically generated -->
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="App.showScreen('main-menu')">◀</button>
+            <h2>Ayarlar</h2>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <span>Ses Efektleri</span>
+                <label class="toggle">
+                    <input type="checkbox" id="setting-sfx" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="setting-item">
+                <span>Muzik</span>
+                <label class="toggle">
+                    <input type="checkbox" id="setting-music" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="setting-item">
+                <span>Bildirimler</span>
+                <label class="toggle">
+                    <input type="checkbox" id="setting-notif" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="setting-item">
+                <span>Titresim</span>
+                <label class="toggle">
+                    <input type="checkbox" id="setting-vibration" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="setting-item">
+                <span>Dil</span>
+                <select id="setting-lang" class="setting-select">
+                    <option value="tr">Turkce</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <div class="settings-actions">
+                <button class="btn btn-danger" onclick="App.resetProgress()">Ilerlemeyi Sifirla</button>
+                <button class="btn btn-secondary" onclick="App.logout()">Cikis Yap</button>
+                <button class="btn btn-admin" id="admin-btn" onclick="App.showScreen('admin-screen')" style="display:none;">Yonetim Paneli</button>
+            </div>
+            <div class="app-info">
+                <p>BahceSavas v1.0.0</p>
+                <p>Developed with ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="App.showScreen('settings-screen')">◀</button>
+            <h2>Yonetim Paneli</h2>
+        </div>
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="Admin.showTab('dashboard')">📊 Ozet</button>
+            <button class="admin-tab" onclick="Admin.showTab('users')">👥 Uyeler</button>
+            <button class="admin-tab" onclick="Admin.showTab('levels')">🎮 Seviyeler</button>
+            <button class="admin-tab" onclick="Admin.showTab('ads')">📢 Reklamlar</button>
+            <button class="admin-tab" onclick="Admin.showTab('shop-mgmt')">🛒 Magaza</button>
+            <button class="admin-tab" onclick="Admin.showTab('stats')">📈 Istatistik</button>
+        </div>
+        <div class="admin-content" id="admin-content">
+            <!-- Admin content dynamically generated -->
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay" onclick="App.closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="App.closeModal()">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-overlay" class="modal-overlay">
+        <div class="modal-content pause-modal">
+            <h2>Oyun Duraklatildi</h2>
+            <div class="pause-buttons">
+                <button class="btn btn-primary btn-large" onclick="GameEngine.resumeGame()">▶️ Devam Et</button>
+                <button class="btn btn-secondary" onclick="GameEngine.restartLevel()">🔄 Yeniden Basla</button>
+                <button class="btn btn-danger" onclick="GameEngine.quitGame()">🚪 Cikis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="level-complete-overlay" class="modal-overlay">
+        <div class="modal-content level-complete-modal">
+            <div class="lc-stars" id="lc-stars"></div>
+            <h2>Tebrikler!</h2>
+            <p class="lc-level" id="lc-level">Seviye 1 Tamamlandi!</p>
+            <div class="lc-stats">
+                <div class="lc-stat">
+                    <span>Skor</span>
+                    <span id="lc-score">0</span>
+                </div>
+                <div class="lc-stat">
+                    <span>Kalan Hamle</span>
+                    <span id="lc-moves">0</span>
+                </div>
+                <div class="lc-stat">
+                    <span>Kazanilan Yildiz</span>
+                    <span id="lc-earned-stars">0</span>
+                </div>
+            </div>
+            <div class="lc-reward">
+                <span>💰 +<span id="lc-coins">0</span> Altin</span>
+            </div>
+            <div class="lc-buttons">
+                <button class="btn btn-primary btn-large" onclick="GameEngine.nextLevel()">Sonraki Seviye ▶</button>
+                <button class="btn btn-secondary" onclick="GameEngine.quitGame()">Ana Menu</button>
+            </div>
+
+            <!-- Rewarded Ad -->
+            <div class="lc-ad">
+                <button class="btn btn-gold" onclick="App.watchAd('double-coins')">
+                    🎬 Reklam izle, 2x altin kazan!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Failed Modal -->
+    <div id="level-failed-overlay" class="modal-overlay">
+        <div class="modal-content level-failed-modal">
+            <h2>Seviye Basarisiz!</h2>
+            <p id="lf-message">Hamlelerin bitti!</p>
+            <div class="lf-buttons">
+                <button class="btn btn-primary btn-large" onclick="GameEngine.restartLevel()">🔄 Tekrar Dene</button>
+                <button class="btn btn-gold" onclick="App.watchAd('extra-moves')">
+                    🎬 Reklam izle, +5 hamle kazan!
+                </button>
+                <button class="btn btn-secondary" onclick="App.buyExtraMoves()">
+                    💰 100 altin ile +5 hamle
+                </button>
+                <button class="btn btn-danger" onclick="GameEngine.quitGame()">Vazgec</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Lives Modal -->
+    <div id="no-lives-overlay" class="modal-overlay">
+        <div class="modal-content no-lives-modal">
+            <h2>Canin Kalmadi!</h2>
+            <div class="nl-timer">
+                <p>Sonraki can: <span id="nl-timer">29:59</span></p>
+            </div>
+            <div class="nl-options">
+                <button class="btn btn-gold btn-large" onclick="App.watchAd('free-life')">
+                    🎬 Reklam izle, 1 can kazan!
+                </button>
+                <button class="btn btn-primary" onclick="App.showShop('lives')">
+                    🛒 Magazadan Can Al
+                </button>
+                <button class="btn btn-purple" onclick="App.askFriendForLife()">
+                    👥 Arkadasindan Iste
+                </button>
+                <button class="btn btn-secondary" onclick="App.closeOverlay('no-lives-overlay')">
+                    Bekle
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/game-engine.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/ads.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+/* ======================== */
+/* BahceSavas - Game Board  */
+/* ======================== */
+
+#game-screen {
+    background: linear-gradient(180deg, #0f3460 0%, #1a1a2e 100%);
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    gap: 10px;
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-level-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#game-level-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+}
+
+.game-difficulty {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.game-difficulty.easy { background: #4CAF50; }
+.game-difficulty.medium { background: #FF9800; }
+.game-difficulty.hard { background: #F44336; }
+
+.game-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.game-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: var(--gold);
+}
+
+/* Game Objectives */
+.game-objectives {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 8px 15px;
+    background: rgba(0,0,0,0.2);
+}
+
+.objective-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius-round);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.objective-item.completed {
+    background: rgba(76, 175, 80, 0.3);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.objective-icon {
+    font-size: 20px;
+}
+
+.objective-count {
+    color: var(--gold);
+}
+
+/* Game Board Container */
+.game-board-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+}
+
+#game-canvas {
+    border-radius: var(--radius);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5), inset 0 0 60px rgba(0,0,0,0.1);
+    max-width: 100%;
+    max-height: 100%;
+    touch-action: none;
+}
+
+/* Boosters */
+.game-boosters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 15px;
+    background: rgba(0,0,0,0.3);
+}
+
+.booster-btn {
+    width: 56px;
+    height: 56px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.booster-btn:active {
+    transform: scale(0.9);
+    background: rgba(255,255,255,0.15);
+}
+
+.booster-btn.active {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.15);
+    animation: pulse 1s infinite;
+}
+
+.booster-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.booster-icon {
+    font-size: 24px;
+}
+
+.booster-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--accent);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Game Ad Strip */
+.game-ad-strip {
+    text-align: center;
+    padding: 5px;
+    background: rgba(255,215,0,0.1);
+    font-size: 10px;
+}
+
+/* ==================== */
+/* Canvas Piece Colors  */
+/* ==================== */
+
+/* These are drawn programmatically in game-engine.js */
+/* Color reference:
+   Red:    #FF4444
+   Blue:   #4488FF
+   Green:  #44CC44
+   Yellow: #FFCC00
+   Purple: #CC44FF
+   Orange: #FF8844
+   Pink:   #FF44AA
+*/
+
+/* Score Popup */
+.score-popup {
+    position: absolute;
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    pointer-events: none;
+    animation: scoreUp 1s ease-out forwards;
+    z-index: 100;
+}
+
+/* Combo Text */
+.combo-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Fredoka One', cursive;
+    font-size: 48px;
+    color: var(--gold);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+    pointer-events: none;
+    animation: comboIn 0.8s ease-out forwards;
+    z-index: 100;
+}
+
+/* Power-up effects */
+.powerup-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+    pointer-events: none;
+    animation: flashOut 0.5s ease-out forwards;
+    z-index: 50;
+}
+
+/* Mobile touch feedback */
+@media (hover: none) {
+    .booster-btn:active {
+        transform: scale(0.85);
+    }
+}

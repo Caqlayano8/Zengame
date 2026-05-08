@@ -1,0 +1,287 @@
+/* ========================= */
+/* BahceSavas - Admin Panel  */
+/* ========================= */
+
+#admin-screen {
+    background: linear-gradient(180deg, #263238 0%, #1a1a2e 100%);
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 3px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    background: rgba(0,0,0,0.2);
+}
+
+.admin-tab {
+    padding: 8px 12px;
+    border: none;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    color: var(--text-dim);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+
+.admin-tab.active {
+    background: var(--blue);
+    color: white;
+}
+
+.admin-content {
+    padding: 15px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Dashboard Cards */
+.admin-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 15px;
+    text-align: center;
+}
+
+.dashboard-card .card-icon {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.dashboard-card .card-value {
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    color: var(--gold);
+}
+
+.dashboard-card .card-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 3px;
+}
+
+/* Admin Tables */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.admin-table th {
+    background: rgba(0,0,0,0.3);
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+}
+
+.admin-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.admin-table tr:hover td {
+    background: rgba(255,255,255,0.03);
+}
+
+.admin-table .badge {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.badge-active { background: #4CAF50; color: white; }
+.badge-inactive { background: #F44336; color: white; }
+.badge-premium { background: #FFD700; color: #333; }
+.badge-admin { background: #9C27B0; color: white; }
+
+/* Admin Forms */
+.admin-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.admin-form h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: var(--gold);
+}
+
+.admin-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.admin-form .form-group {
+    margin-bottom: 10px;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+}
+
+.admin-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Admin Action Buttons */
+.admin-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.admin-actions .btn-icon-sm {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-edit { background: rgba(33,150,243,0.3); color: #64B5F6; }
+.btn-delete { background: rgba(244,67,54,0.3); color: #EF5350; }
+.btn-view { background: rgba(76,175,80,0.3); color: #81C784; }
+
+.btn-icon-sm:hover {
+    transform: scale(1.1);
+}
+
+/* Stats Charts (simple CSS bars) */
+.chart-bar-container {
+    margin-top: 15px;
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.chart-bar-label {
+    width: 80px;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: right;
+}
+
+.chart-bar-track {
+    flex: 1;
+    height: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chart-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.chart-bar-fill.blue { background: linear-gradient(90deg, #2196F3, #1565C0); }
+.chart-bar-fill.green { background: linear-gradient(90deg, #4CAF50, #2E7D32); }
+.chart-bar-fill.orange { background: linear-gradient(90deg, #FF9800, #E65100); }
+.chart-bar-fill.red { background: linear-gradient(90deg, #F44336, #C62828); }
+.chart-bar-fill.purple { background: linear-gradient(90deg, #9C27B0, #6A1B9A); }
+
+/* Admin Search */
+.admin-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.admin-search input {
+    flex: 1;
+    padding: 10px 15px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+}
+
+.admin-search .btn {
+    padding: 10px 20px;
+}
+
+/* Revenue Summary */
+.revenue-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.revenue-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius);
+    padding: 12px;
+    text-align: center;
+}
+
+.revenue-card .amount {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.revenue-card .label {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 3px;
+}
+
+/* Responsive Admin */
+@media (max-width: 480px) {
+    .admin-dashboard { grid-template-columns: 1fr; }
+    .admin-form .form-row { grid-template-columns: 1fr; }
+    .revenue-cards { grid-template-columns: 1fr; }
+    .admin-table { font-size: 11px; }
+    .admin-table th, .admin-table td { padding: 8px 5px; }
+}
