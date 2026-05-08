@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build
+www/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Capacitor generated
+android/app/src/main/assets/public/
+ios/App/App/public/

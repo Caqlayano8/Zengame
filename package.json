@@ -1,0 +1,26 @@
+{
+  "name": "zengame",
+  "version": "1.0.0",
+  "description": "BahceSavas - Gardenscapes tarzi Match-3 bulmaca oyunu (Web, Android, iOS)",
+  "main": "sw.js",
+  "scripts": {
+    "copy:web": "cp index.html www/ && cp -r css js assets manifest.json sw.js www/",
+    "sync": "npx cap sync",
+    "sync:android": "npx cap sync android",
+    "sync:ios": "npx cap sync ios",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "build:android": "npm run copy:web && npx cap sync android",
+    "build:ios": "npm run copy:web && npx cap sync ios",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": ["match-3", "puzzle", "game", "gardenscapes", "capacitor", "android", "ios"],
+  "author": "Caqlayano8",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^8.3.2",
+    "@capacitor/cli": "^8.3.2",
+    "@capacitor/core": "^8.3.2",
+    "@capacitor/ios": "^8.3.2"
+  }
+}
