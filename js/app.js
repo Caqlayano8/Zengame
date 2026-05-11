@@ -200,6 +200,7 @@ const App = {
             if (screenId === 'garden-screen') Garden.renderGarden();
             if (screenId === 'shop-screen') Shop.renderShop();
             if (screenId === 'admin-screen') Admin.showTab('dashboard');
+            if (screenId === 'settings-screen') this.loadContactInfo();
             if (screenId === 'main-menu') {
                 this.updateMenuStats();
                 Ads.updateAds();
@@ -445,6 +446,64 @@ const App = {
             gameData.settings.language = e.target.value;
             Storage.saveGameData(gameData);
         };
+    },
+
+    loadContactInfo() {
+        const contact = Storage.get('adminContact');
+        const section = document.getElementById('contact-info-section');
+        const content = document.getElementById('contact-info-content');
+        if (!contact || !contact.showInGame || !section || !content) {
+            if (section) section.style.display = 'none';
+            return;
+        }
+
+        const hasAnyInfo = contact.email || contact.phone || contact.website ||
+            contact.instagram || contact.twitter || contact.facebook ||
+            contact.aboutText;
+
+        if (!hasAnyInfo) {
+            section.style.display = 'none';
+            return;
+        }
+
+        section.style.display = 'block';
+        let html = '';
+
+        if (contact.aboutText) {
+            html += `<p style="margin-bottom: 10px; color: var(--text-dim); font-size: 13px;">${contact.aboutText}</p>`;
+        }
+
+        const items = [];
+        if (contact.email) items.push(`<div style="padding: 6px 0;"><span style="color: var(--text-dim);">E-posta:</span> <a href="mailto:${contact.email}" style="color: var(--gold);">${contact.email}</a></div>`);
+        if (contact.phone) items.push(`<div style="padding: 6px 0;"><span style="color: var(--text-dim);">Telefon:</span> <span style="color: white;">${contact.phone}</span></div>`);
+        if (contact.website) items.push(`<div style="padding: 6px 0;"><span style="color: var(--text-dim);">Web:</span> <a href="${contact.website}" target="_blank" style="color: var(--gold);">${contact.website}</a></div>`);
+        if (contact.supportHours) items.push(`<div style="padding: 6px 0;"><span style="color: var(--text-dim);">Destek:</span> <span style="color: white;">${contact.supportHours}</span></div>`);
+
+        if (items.length > 0) {
+            html += items.join('');
+        }
+
+        const socials = [];
+        if (contact.instagram) socials.push(`<a href="https://instagram.com/${contact.instagram.replace('@','')}" target="_blank" style="color: #E1306C;">Instagram</a>`);
+        if (contact.twitter) socials.push(`<a href="https://twitter.com/${contact.twitter.replace('@','')}" target="_blank" style="color: #1DA1F2;">Twitter</a>`);
+        if (contact.facebook) socials.push(`<a href="https://facebook.com/${contact.facebook}" target="_blank" style="color: #4267B2;">Facebook</a>`);
+        if (contact.youtube) socials.push(`<a href="https://youtube.com/${contact.youtube.replace('@','')}" target="_blank" style="color: #FF0000;">YouTube</a>`);
+        if (contact.discord) socials.push(`<a href="https://${contact.discord}" target="_blank" style="color: #7289DA;">Discord</a>`);
+        if (contact.telegram) socials.push(`<a href="https://t.me/${contact.telegram.replace('@','')}" target="_blank" style="color: #0088cc;">Telegram</a>`);
+
+        if (socials.length > 0) {
+            html += `<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px;">${socials.join('')}</div>`;
+        }
+
+        const links = [];
+        if (contact.privacyUrl) links.push(`<a href="${contact.privacyUrl}" target="_blank" style="color: var(--text-dim); font-size: 11px;">Gizlilik Politikasi</a>`);
+        if (contact.termsUrl) links.push(`<a href="${contact.termsUrl}" target="_blank" style="color: var(--text-dim); font-size: 11px;">Kullanim Sartlari</a>`);
+
+        if (links.length > 0) {
+            html += `<div style="margin-top: 10px; display: flex; gap: 15px;">${links.join('')}</div>`;
+        }
+
+        content.innerHTML = html;
     },
 
     resetProgress() {

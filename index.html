@@ -361,6 +361,10 @@
                 <button class="btn btn-secondary" onclick="App.logout()">Cikis Yap</button>
                 <button class="btn btn-admin" id="admin-btn" onclick="App.showScreen('admin-screen')" style="display:none;">Yonetim Paneli</button>
             </div>
+            <div id="contact-info-section" style="display:none; margin-top: 15px; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 15px;">
+                <h4 style="color: var(--gold); margin-bottom: 10px;">Iletisim & Hakkinda</h4>
+                <div id="contact-info-content"></div>
+            </div>
             <div class="app-info">
                 <p>BahceSavas v1.0.0</p>
                 <p>Developed with ❤️</p>
@@ -377,8 +381,11 @@
         <div class="admin-tabs">
             <button class="admin-tab active" onclick="Admin.showTab('dashboard')">📊 Ozet</button>
             <button class="admin-tab" onclick="Admin.showTab('users')">👥 Uyeler</button>
-            <button class="admin-tab" onclick="Admin.showTab('levels')">🎮 Seviyeler</button>
+            <button class="admin-tab" onclick="Admin.showTab('credits')">🎁 Kredi/Hediye</button>
             <button class="admin-tab" onclick="Admin.showTab('ads')">📢 Reklamlar</button>
+            <button class="admin-tab" onclick="Admin.showTab('game-settings')">⚙️ Ayarlar</button>
+            <button class="admin-tab" onclick="Admin.showTab('contact')">📞 Iletisim</button>
+            <button class="admin-tab" onclick="Admin.showTab('levels')">🎮 Seviyeler</button>
             <button class="admin-tab" onclick="Admin.showTab('shop-mgmt')">🛒 Magaza</button>
             <button class="admin-tab" onclick="Admin.showTab('stats')">📈 Istatistik</button>
         </div>

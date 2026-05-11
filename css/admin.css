@@ -277,6 +277,85 @@
     margin-top: 3px;
 }
 
+/* Admin Form Labels */
+.admin-form label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.admin-form label input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.admin-form h4 {
+    color: var(--gold);
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,215,0,0.2);
+    padding-bottom: 5px;
+}
+
+.admin-form textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(255,215,0,0.15);
+}
+
+.admin-form input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Difficulty Tabs */
+.difficulty-tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.diff-tab {
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.diff-tab.active,
+.diff-tab:hover {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+/* Admin Tabs Scrollable */
+.admin-tabs {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.admin-tabs::-webkit-scrollbar {
+    height: 4px;
+}
+
+.admin-tabs::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+}
+
 /* Responsive Admin */
 @media (max-width: 480px) {
     .admin-dashboard { grid-template-columns: 1fr; }
@@ -284,4 +363,5 @@
     .revenue-cards { grid-template-columns: 1fr; }
     .admin-table { font-size: 11px; }
     .admin-table th, .admin-table td { padding: 8px 5px; }
+    .admin-tab { font-size: 11px; padding: 6px 10px; }
 }
