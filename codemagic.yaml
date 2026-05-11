@@ -1,0 +1,59 @@
+workflows:
+  ios-build:
+    name: iOS Build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.caqlayano8.zengame
+      node: 18
+    scripts:
+      - name: Install dependencies
+        script: npm install
+      - name: Build web assets
+        script: |
+          mkdir -p www
+          cp index.html www/
+          cp -r css js assets manifest.json sw.js www/
+          npx cap sync ios
+      - name: Install CocoaPods
+        script: |
+          cd ios/App
+          pod install
+      - name: Build iOS
+        script: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -sdk iphoneos \
+            -configuration Release \
+            -archivePath build/App.xcarchive \
+            archive
+    artifacts:
+      - ios/App/build/**/*.ipa
+      - ios/App/build/**/*.xcarchive
+
+  android-build:
+    name: Android Build
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      java: 17
+      node: 18
+    scripts:
+      - name: Install dependencies
+        script: npm install
+      - name: Build web assets
+        script: |
+          mkdir -p www
+          cp index.html www/
+          cp -r css js assets manifest.json sw.js www/
+          npx cap sync android
+      - name: Build APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/**/*.apk
